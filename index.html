@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleShare | Rent the look. Skip the cost.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#f8c8dc;
+  --pink-light:#fde8f1;
+  --pink-soft:#fff5f9;
+  --pink-dark:#e78fb3;
+  --text:#5a3d4a;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  color:var(--text);
+  background:var(--white);
+  line-height:1.6
+}
+h1,h2,h3{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
+
+/* Navbar */
+nav{
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 2px 15px rgba(231,143,179,.15);
+  z-index:100
+}
+nav .container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--pink-dark)
+}
+.logo span{color:var(--text)}
+nav ul{display:flex;list-style:none;gap:28px}
+nav ul a{font-weight:500;transition:.3s}
+nav ul a:hover{color:var(--pink-dark)}
+.menu-btn{
+  display:none;
+  font-size:1.6rem;
+  cursor:pointer;
+  background:none;
+  border:none;
+  color:var(--pink-dark)
+}
+
+/* Buttons */
+.btn{
+  display:inline-block;
+  padding:13px 32px;
+  border-radius:30px;
+  background:var(--pink-dark);
+  color:#fff;
+  font-weight:500;
+  transition:.3s;
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:1rem
+}
+.btn:hover{
+  background:#d9739d;
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(231,143,179,.4)
+}
+.btn-outline{
+  background:transparent;
+  border:2px solid var(--pink-dark);
+  color:var(--pink-dark);
+  margin-left:10px
+}
+.btn-outline:hover{background:var(--pink-dark);color:#fff}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,var(--pink-light),var(--white) 60%,var(--pink-light));
+  padding:100px 0 90px;
+  text-align:center
+}
+.hero h1{font-size:3.4rem;margin-bottom:15px;line-height:1.2}
+.hero h1 em{color:var(--pink-dark);font-style:normal}
+.hero p{max-width:620px;margin:0 auto 35px;font-size:1.1rem}
+
+/* Sections */
+section{padding:85px 0}
+.title{text-align:center;margin-bottom:50px}
+.title h2{font-size:2.4rem}
+.title p{color:#8a6a78}
+.title h2::after{
+  content:'';
+  display:block;
+  width:60px;
+  height:3px;
+  background:var(--pink-dark);
+  margin:12px auto 0;
+  border-radius:3px
+}
+.alt{background:var(--pink-soft)}
+
+/* Cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:28px
+}
+.card{
+  background:var(--white);
+  padding:35px 28px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 5px 25px rgba(231,143,179,.12);
+  transition:.3s;
+  border:1px solid var(--pink-light)
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 30px rgba(231,143,179,.25)
+}
+.icon{
+  font-size:2.6rem;
+  width:80px;
+  height:80px;
+  line-height:80px;
+  margin:0 auto 18px;
+  background:var(--pink-light);
+  border-radius:50%
+}
+.card h3{margin-bottom:10px;font-size:1.3rem}
+
+/* Steps */
+.step-num{
+  width:50px;
+  height:50px;
+  line-height:50px;
+  border-radius:50%;
+  background:var(--pink-dark);
+  color:#fff;
+  font-weight:600;
+  margin:0 auto 15px;
+  font-size:1.2rem
+}
+
+/* Collection */
+.outfit{
+  border-radius:20px;
+  overflow:hidden;
+  background:var(--white);
+  box-shadow:0 5px 25px rgba(231,143,179,.12);
+  transition:.3s
+}
+.outfit:hover{transform:translateY(-6px)}
+.outfit-img{
+  height:230px;
+  background:linear-gradient(135deg,var(--pink),var(--pink-light));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:4rem
+}
+.outfit-info{padding:20px;text-align:center}
+.outfit-info .price{
+  color:var(--pink-dark);
+  font-weight:600;
+  margin:8px 0 14px
+}
+.sample-label{
+  font-size:.78rem;
+  color:#9a7183;
+  margin-bottom:14px
+}
+
+/* Pricing */
+.price-box{
+  max-width:450px;
+  margin:auto;
+  background:var(--white);
+  border-radius:25px;
+  padding:45px;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(231,143,179,.25);
+  border:2px solid var(--pink)
+}
+.price-box .amount{
+  font-size:3.2rem;
+  font-family:'Playfair Display',serif;
+  color:var(--pink-dark)
+}
+.price-box .old{text-decoration:line-through;color:#b08f9d}
+.price-box ul{list-style:none;margin:25px 0;text-align:left}
+.price-box li{padding:9px 0;border-bottom:1px dashed var(--pink)}
+.price-box li::before{content:'♡ ';color:var(--pink-dark)}
+
+/* Stats */
+.stats{
+  background:linear-gradient(135deg,var(--pink-dark),var(--pink));
+  color:#fff;
+  text-align:center
+}
+.stats h3{font-size:2.8rem}
+.stats .title h2::after{background:#fff}
+.stats .title p{color:#fff}
+
+/* About */
+.about-box{max-width:800px;margin:auto;text-align:center}
+.about-box h3{
+  color:var(--pink-dark);
+  margin:25px 0 8px;
+  font-size:1.5rem
+}
+
+/* Form */
+form{
+  max-width:600px;
+  margin:auto;
+  background:var(--white);
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 10px 40px rgba(231,143,179,.18)
+}
+input,select,textarea{
+  width:100%;
+  padding:13px 16px;
+  margin-bottom:16px;
+  border:1.5px solid var(--pink);
+  border-radius:12px;
+  font-family:inherit;
+  font-size:.95rem;
+  outline:none;
+  background:var(--pink-soft)
+}
+input:focus,select:focus,textarea:focus{border-color:var(--pink-dark)}
+#msg{text-align:center;margin-top:15px;color:var(--pink-dark);font-weight:500}
+
+/* Footer */
+footer{
+  background:var(--text);
+  color:#f3dbe5;
+  text-align:center;
+  padding:40px 0
+}
+footer .logo{margin-bottom:8px}
+
+@media(max-width:768px){
+  .hero h1{font-size:2.3rem}
+  .menu-btn{display:block}
+  nav ul{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    flex-direction:column;
+    background:#fff;
+    padding:20px;
+    text-align:center;
+    gap:15px
+  }
+  nav ul.show{display:flex}
+  .btn-outline{margin:12px 0 0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="container">
+    <a href="#" class="logo">Style<span>Share</span></a>
+    <button class="menu-btn" onclick="document.getElementById('menu').classList.toggle('show')">☰</button>
+    <ul id="menu">
+      <li><a href="#how">How it Works</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#book">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+    <h1>Rent the look.<br><em>Skip the cost.</em></h1>
+    <p>Trendy outfits for farewells, society events, dinners, presentations and weddings at student prices, with convenient pickup arrangements.</p>
+    <a href="#collection" class="btn">Browse Outfits</a>
+    <a href="#book" class="btn btn-outline">Book Now</a>
+  </div>
+</header>
+
+<!-- Why StyleShare -->
+<section>
+  <div class="container">
+    <div class="title">
+      <h2>Why StyleShare?</h2>
+      <p>Built with students in mind</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">💸</div>
+        <h3>Student Prices</h3>
+        <p>Enjoy stylish outfits at affordable rental prices instead of buying an expensive outfit for one event.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧼</div>
+        <h3>Hygienic &amp; Fresh</h3>
+        <p>Our planned service includes cleaning and checking outfits before each rental.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Convenient Pickup</h3>
+        <p>Convenient pickup and return arrangements designed around student schedules.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌸</div>
+        <h3>Circular Fashion</h3>
+        <p>One outfit, many occasions. Renting can help reduce unnecessary fashion waste.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it Works -->
+<section id="how" class="alt">
+  <div class="container">
+    <div class="title">
+      <h2>How It Works</h2>
+      <p>Four simple steps</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Browse</h3>
+        <p>Explore our illustrative collection samples.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Send Enquiry</h3>
+        <p>Select your preferred category, size and event date.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Confirmation</h3>
+        <p>We will confirm details once the collection is available.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">4</div>
+        <h3>Pick Up &amp; Return</h3>
+        <p>Pickup and return arrangements will be shared after confirmation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Collection -->
+<section id="collection">
+  <div class="container">
+    <div class="title">
+      <h2>Our Collection</h2>
+      <p>Illustrative samples for every occasion</p>
+    </div>
+    <div class="grid">
+
+      <div class="outfit">
+        <div class="outfit-img">👗</div>
+        <div class="outfit-info">
+          <h3>Farewell Looks</h3>
+          <p class="price">Proposed: Rs. 2,500 / 3 days</p>
+          <p class="sample-label">Illustrative Sample – Coming Soon</p>
+          <a href="#book" class="btn" onclick="pick('Farewell Look')">Send Enquiry</a>
+        </div>
+      </div>
+
+      <div class="outfit">
+        <div class="outfit-img">💃</div>
+        <div class="outfit-info">
+          <h3>Party Wear</h3>
+          <p class="price">Proposed: Rs. 2,500 / 3 days</p>
+          <p class="sample-label">Illustrative Sample – Coming Soon</p>
+          <a href="#book" class="btn" onclick="pick('Party Wear')">Send Enquiry</a>
+        </div>
+      </div>
+
+      <div class="outfit">
+        <div class="outfit-img">👔</div>
+        <div class="outfit-info">
+          <h3>Formal &amp; Presentation</h3>
+          <p class="price">Proposed: Rs. 2,500 / 3 days</p>
+          <p class="sample-label">Illustrative Sample – Coming Soon</p>
+          <a href="#book" class="btn" onclick="pick('Formal')">Send Enquiry</a>
+        </div>
+      </div>
+
+      <div class="outfit">
+        <div class="outfit-img">🌺</div>
+        <div class="outfit-info">
+          <h3>Wedding &amp; Festive</h3>
+          <p class="price">Proposed: Rs. 2,500 / 3 days</p>
+          <p class="sample-label">Illustrative Sample – Coming Soon</p>
+          <a href="#book" class="btn" onclick="pick('Wedding / Festive')">Send Enquiry</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="alt">
+  <div class="container">
+    <div class="title">
+      <h2>Simple Pricing</h2>
+      <p>Proposed launch prices</p>
+    </div>
+
+    <div class="price-box">
+      <div class="amount">Rs. 2,500</div>
+      <p>per outfit · 3-day rental</p>
+      <ul>
+        <li>Proposed standard rental price</li>
+        <li>Refundable security deposit: Rs. 3,000</li>
+        <li>Premium rental: Rs. 3,500 / 3 days</li>
+        <li>One-day rental: Rs. 2,000</li>
+        <li>Accessories bundle: Rs. 500</li>
+      </ul>
+      <p class="sample-label">Prices are proposed and subject to confirmation.</p>
+      <a href="#book" class="btn">Send an Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- Survey -->
+<section class="stats">
+  <div class="container">
+    <div class="title">
+      <h2>Student Interest</h2>
+      <p>Based on our survey of 49 students</p>
+    </div>
+    <div class="grid">
+      <div>
+        <h3>93.9%</h3>
+        <p>are open to renting outfits</p>
+      </div>
+      <div>
+        <h3>87.8%</h3>
+        <p>said yes or maybe to Rs. 2,500 for 3 days</p>
+      </div>
+      <div>
+        <h3>67.3%</h3>
+        <p>bought an expensive outfit and wore it only once</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container about-box">
+    <div class="title">
+      <h2>About Us</h2>
+    </div>
+    <p>StyleShare is an entrepreneurial idea created to make outfit rentals more accessible and affordable for students. We noticed that many students spend a lot on outfits they wear only once, so we developed a student-friendly rental concept.</p>
+
+    <h3>Our Mission</h3>
+    <p>To let every student look their best at every event without breaking the bank, through affordable and trendy outfit rental options.</p>
+
+    <h3>Our Vision</h3>
+    <p>To become a trusted outfit rental brand for students and make fashion more accessible across Pakistan.</p>
+  </div>
+</section>
+
+<!-- Booking Enquiry -->
+<section id="book" class="alt">
+  <div class="container">
+    <div class="title">
+      <h2>Send an Enquiry</h2>
+      <p>Submit your preferred outfit details</p>
+    </div>
+
+    <form onsubmit="return sendForm(event)">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="tel" id="phone" placeholder="WhatsApp Number" required>
+
+      <input type="text" id="uni" placeholder="University">
+
+      <select id="outfit" required>
+        <option value="">Select Category</option>
+        <option>Farewell Look</option>
+        <option>Party Wear</option>
+        <option>Formal</option>
+        <option>Wedding / Festive</option>
+      </select>
+
+      <select id="size" required>
+        <option value="">Select Size</option>
+        <option>XS</option>
+        <option>S</option>
+        <option>M</option>
+        <option>L</option>
+        <option>XL</option>
+      </select>
+
+      <input type="date" id="date" required>
+
+      <textarea id="note" rows="3" placeholder="Any note (colour, style preference...)"></textarea>
+
+      <button type="submit" class="btn" style="width:100%">
+        Send Enquiry on WhatsApp 💗
+      </button>
+
+      <p id="msg"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="logo">Style<span style="color:#fff">Share</span></div>
+  <p>Rent the look. Skip the cost.</p>
+</footer>
+
+<script>
+
+// Replace with your actual WhatsApp business number.
+// International format: country code + number, without + or leading 0.
+const WHATSAPP = "923000000000";
+
+function pick(outfit){
+  document.getElementById('outfit').value = outfit;
+}
+
+function sendForm(e){
+  e.preventDefault();
+
+  const v = id => document.getElementById(id).value;
+
+  const message =
+`Hi StyleShare! 💗
+Name: ${v('name')}
+Phone: ${v('phone')}
+University: ${v('uni')}
+Outfit: ${v('outfit')}
+Size: ${v('size')}
+Event Date: ${v('date')}
+Note: ${v('note')}
+
+I understand this is an enquiry and availability will be confirmed separately.`;
+
+  document.getElementById('msg').innerText =
+  "Opening WhatsApp to send your enquiry...";
+
+  const url =
+  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+  window.open(url,'_blank');
+
+  return false;
+}
+
+document.querySelectorAll('#menu a').forEach(a => {
+  a.onclick = () =>
+  document.getElementById('menu').classList.remove('show');
+});
+
+</script>
+
+</body>
+</html>
